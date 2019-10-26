@@ -9,7 +9,7 @@ Azure Pipelines allow us to automatically build and deploy our project. For more
 - Publish test results
 - Publish artifacts
 
-You can find our configuration [here](https://github.com/software-architects/tcslackbot/blob/master/azurepipelines.yml).
+You can find our configuration [here](https://github.com/software-architects/tcslackbot/blob/master/azure-pipelines.yml).
 
 ## Resources
 
