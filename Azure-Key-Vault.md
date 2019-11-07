@@ -37,3 +37,14 @@ In order to be able to use the Azure Key Vault on development machines, you need
 
 [Azure Key Vault]: https://docs.microsoft.com/en-us/azure/key-vault/vs-key-vault-add-connected-service
 [Azure CLI]: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest
+
+### Accessing Secrets
+
+The secrets will get added to the `IConfiguration` instance which we get via [Dependency Injection]. Here's an example how you can access the keys:
+
+```csharp
+var some_value = _configuration["some_key"]
+```
+
+[Dependency Injection]: https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-3.0
+
