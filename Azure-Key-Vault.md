@@ -2,16 +2,38 @@
 
 We use Azure Key Vault for safely storing the Refresh Tokens.
 
-## Getting Started
+## Workflow
 
-Here's a tutorial on how to implement it: [Azure Key Vault Node.js Step by Step Tutorial]
+Here's the official tutorial on how to implement it: [Azure Key Vault]
 
-[Azure Key Vault Node.js Step by Step Tutorial]: https://medium.com/@ayanfecrown/azure-key-vault-node-js-step-by-step-tutorial-af131a78e220
+### Service Reference
 
-## Security
+We decided to use the Service Reference feature for the Key Vault, since it's easy to use and manage.
 
-TODO: Add own implementation
+### Configuration
 
-https://docs.microsoft.com/en-us/azure/key-vault/key-vault-secure-your-key-vault
+```csharp
+.ConfigureAppConfiguration((ctx, builder) =>
+            {
+                var keyVaultEndpoint = GetKeyVaultEndpoint();
+                if (!string.IsNullOrEmpty(keyVaultEndpoint))
+                {
+                    var azureServiceTokenProvider = new AzureServiceTokenProvider();
+                    var keyVaultClient = new KeyVaultClient(
+                        new KeyVaultClient.AuthenticationCallback(
+                            azureServiceTokenProvider.KeyVaultTokenCallback));
+                    builder.AddAzureKeyVault(
+                        keyVaultEndpoint, keyVaultClient, new DefaultKeyVaultSecretManager());
+                }
+            }
+```
 
-https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview
+`GetKeyVaultEndpoint()` basically returns the URL to your Azure Key Vault. In our case it's `https://tcslackbot-key-vault.vault.azure.net/`.
+
+### Azure CLI
+
+In order to be able to use the Azure Key Vault on development machines, you need to download the [Azure CLI] and login with your Azure account by running `az login` in a console.
+
+
+[Azure Key Vault]: https://docs.microsoft.com/en-us/azure/key-vault/vs-key-vault-add-connected-service
+[Azure CLI]: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest
