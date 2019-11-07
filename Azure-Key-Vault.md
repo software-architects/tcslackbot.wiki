@@ -48,3 +48,7 @@ var some_value = _configuration["some_key"]
 
 [Dependency Injection]: https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-3.0
 
+## Creating new Keys
+
+https://stackoverflow.com/questions/41048034/c-create-new-keys-and-secrets-in-azure-key-vault
+
