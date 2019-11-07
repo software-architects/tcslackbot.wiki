@@ -51,4 +51,5 @@ var some_value = _configuration["some_key"]
 ## Creating new Keys
 
 https://stackoverflow.com/questions/41048034/c-create-new-keys-and-secrets-in-azure-key-vault
+https://www.codit.eu/blog/the-danger-of-using-config-addazurekeyvault-in-net-core/?country_sel=be
 
