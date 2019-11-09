@@ -48,11 +48,16 @@ var some_value = _configuration["some_key"]
 
 [Dependency Injection]: https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-3.0
 
-## Creating new Keys
+### Creating new Keys
 
 https://stackoverflow.com/questions/41048034/c-create-new-keys-and-secrets-in-azure-key-vault
 https://www.codit.eu/blog/the-danger-of-using-config-addazurekeyvault-in-net-core/?country_sel=be
 
-## Reload Configuration
+### Reload Configuration
 
 https://docs.microsoft.com/en-us/aspnet/core/security/key-vault-configuration?view=aspnetcore-3.0
+
+## Managed Identity
+
+https://www.youtube.com/watch?v=cJHujRdPYT0
+
