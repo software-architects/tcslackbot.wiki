@@ -1,6 +1,5 @@
 # Slackbot
-## Programming Language
-It is written in ASP.Net Core 3.0. 
+
 ## How to start using the Bot
 You have to use the /login command in the private channel with the bot. You will get a link with which you are going to get redirected to the TimeCockpit Login Website. There you have to enter your credentials and that's it!
 ## The commands
