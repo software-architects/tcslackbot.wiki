@@ -60,4 +60,5 @@ https://docs.microsoft.com/en-us/aspnet/core/security/key-vault-configuration?vi
 ## Managed Identity
 
 https://www.youtube.com/watch?v=cJHujRdPYT0
+https://docs.microsoft.com/en-us/azure/key-vault/tutorial-net-create-vault-azure-web-app
 
