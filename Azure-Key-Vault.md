@@ -14,18 +14,18 @@ We decided to use the Service Reference feature for the Key Vault, since it's ea
 
 ```csharp
 .ConfigureAppConfiguration((ctx, builder) =>
+{
+	var keyVaultEndpoint = GetKeyVaultEndpoint();
+	if (!string.IsNullOrEmpty(keyVaultEndpoint))
 	{
-		var keyVaultEndpoint = GetKeyVaultEndpoint();
-		if (!string.IsNullOrEmpty(keyVaultEndpoint))
-		{
-			var azureServiceTokenProvider = new AzureServiceTokenProvider();
-			var keyVaultClient = new KeyVaultClient(
-				new KeyVaultClient.AuthenticationCallback(
-					azureServiceTokenProvider.KeyVaultTokenCallback));
-			builder.AddAzureKeyVault(
-				keyVaultEndpoint, keyVaultClient, new DefaultKeyVaultSecretManager());
-		}
+		var azureServiceTokenProvider = new AzureServiceTokenProvider();
+		var keyVaultClient = new KeyVaultClient(
+			new KeyVaultClient.AuthenticationCallback(
+				azureServiceTokenProvider.KeyVaultTokenCallback));
+		builder.AddAzureKeyVault(
+			keyVaultEndpoint, keyVaultClient, new DefaultKeyVaultSecretManager());
 	}
+}
 ```
 
 `GetKeyVaultEndpoint()` basically returns the URL to your Azure Key Vault. In our case it's `https://tcslackbot-key-vault.vault.azure.net/`.
