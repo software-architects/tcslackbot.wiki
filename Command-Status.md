@@ -10,6 +10,8 @@
 - Break
     - You must be working.
     - You must not be already on break.
+- Resume
+    - You must be on break.
 
 ## In Progress
 
