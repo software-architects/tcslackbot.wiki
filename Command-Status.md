@@ -7,6 +7,9 @@
     - You must not be working or be on break.
 - Time/Status
    - You must be working.
+- Break
+    - You must be working.
+    - You must not be already on break.
 
 ## In Progress
 
