@@ -61,12 +61,6 @@ var accessToken = response.AccessToken;
 var refreshToken = response.RefreshToken;
 ```
 
-TODO: Add link to the source once merged with the master branch
-
-### Why do we even need to renew the tokens?
-
-TODO: Explain
-
 ## Resources
 
 - http://docs.identityserver.io
